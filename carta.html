@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Georgia, serif;
+      background: #fff5f8;
+      overflow: hidden;
+    }
+    .rose {
+      position: absolute;
+      font-size: 14px;
+      opacity: 0.25;
+      animation: float 20s linear infinite;
+    }
+    @keyframes float {
+      from {transform: translateY(110vh) rotate(0deg);}
+      to {transform: translateY(-10vh) rotate(360deg);}
+    }
+    .container {
+      max-width: 360px;
+      padding: 26px;
+      background: #ffe6ee;
+      border-radius: 16px;
+      z-index: 10;
+    }
+    p {
+      font-style: italic;
+      font-weight: bold;
+      opacity: 0;
+      animation: fade 1.2s forwards;
+    }
+    p:nth-child(1){animation-delay:.5s;}
+    p:nth-child(2){animation-delay:2s;}
+    p:nth-child(3){animation-delay:3.5s;}
+    p:nth-child(4){animation-delay:5s;}
+    p:nth-child(5){animation-delay:6.5s;}
+    .firma {
+      text-align: right;
+      margin-top: 25px;
+      font-style: italic;
+      font-weight: bold;
+      opacity: 0;
+      animation: fade 1.2s forwards;
+      animation-delay: 8s;
+    }
+    @keyframes fade {
+      from {opacity:0; transform:translateY(8px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+<script>
+for (let i = 0; i < 25; i++) {
+  const rose = document.createElement('div');
+  rose.className = 'rose';
+  rose.innerHTML = '🌹';
+  rose.style.left = Math.random()*100 + 'vw';
+  document.body.appendChild(rose);
+}
+</script>
+
+<div class="container">
+  <p>Hay personas que llegan a tu vida y se quedan tanto tiempo que uno deja de preguntarse por qué.</p>
+  <p>Estás ahí, como siempre, en los recuerdos viejos, en las conversaciones que ya no necesitan presentación.</p>
+  <p>Me gusta la tranquilidad que me da hablar contigo, la confianza que no se fuerza.</p>
+  <p>No es algo escandaloso ni intenso, es una sensación cómoda y bonita.</p>
+  <p>Cuando pienso en ti, hay curiosidad, hay ganas, hay un “qué tal si…”.</p>
+  <div class="firma">— Con cariño</div>
+</div>
+
+</body>
+</html>
